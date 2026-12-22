@@ -45,8 +45,32 @@ python scraper.py
 2. Upload it to your favorite AI assistant.
 3. Ask for recommendations based on your meal, taste preferences, or budget!
 
+## ⚡ Alternative: Direct API (no browser, recommended)
+
+Vinmonopolet's search page is backed by a public JSON endpoint. `api_scraper.py`
+calls it directly using the same filter as the site (`availableInStores:<id>` + `mainCategory:<category>`),
+so no Chrome/Selenium is needed. Works for every store and category (rødvin, hvitvin, øl, ...).
+
+```
+# interactive: pick store and category
+python3 api_scraper.py
+
+# any store (id or name) and category
+python3 api_scraper.py --store Surnadal --category rødvin
+python3 api_scraper.py --store 312 --category hvitvin
+python3 api_scraper.py --list-stores
+```
+
+Outputs two files:
+- `vinmonopolet_<store>_<category>.csv` – `name, price` (same format as `scraper.py`)
+- `vinmonopolet_<store>_<category>_detaljert.csv` – code, name, price, volume, alcohol, country, district, selection, stock in store, product link
+
+`scraper.py` relies on CSS class names that change when the site is redesigned; the API
+script only depends on the store ID and the facet syntax.
+
 ## 📂 Files
-- `scraper.py`: The main script for fetching wine data.
+- `scraper.py`: The main Selenium script for fetching wine data.
+- `api_scraper.py`: Browser-free API scraper for all stores and categories (richer CSV).
 - `extract_stores.py`: Utility script to parse store IDs from raw HTML.
 - `stores_list.csv`: Generated list of all stores and their IDs.
 - `requirements.txt`: Python package dependencies.
